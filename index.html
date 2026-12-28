@@ -78,21 +78,16 @@
     }
     .graph-line { position: absolute; inset: 0; width: 100%; height: 100%; }
     .node {
-      position: absolute; width: 190px; padding: 14px; text-align: left;
-      cursor: grab; touch-action: none; user-select: none; z-index: 2;
-      background: rgba(28,28,28,.96); border: 1px solid rgba(255,255,255,.32);
-      border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.28);
+      position: absolute; cursor: grab; touch-action: none; user-select: none; z-index: 2;
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,.4));
     }
-    .node small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
-    .node strong { font-size: 12px; font-weight: 650; }
-    .wave { height: 22px; display: flex; align-items: center; gap: 3px; margin-top: 10px; }
-    .wave i { display: block; width: 3px; border-radius: 3px; background: #bdbdbd; opacity: .8; }
-    .node-a { left: 6%; top: 15%; }
-    .node-b { left: 6%; top: 60%; }
-    .node-c { left: 61%; top: 36%; }
-    .node.dragging { cursor: grabbing; z-index: 5; border-color: #eeeeee; box-shadow: 0 18px 42px rgba(0,0,0,.42); }
+    .node img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .node-a { width: 38%; left: 3%; top: 11%; }
+    .node-b { width: 38%; left: 3%; top: 55%; }
+    .node-c { width: 26%; left: 69%; top: 27%; }
+    .node.dragging { cursor: grabbing; z-index: 5; filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
     .canvas-hint {
-      position: absolute; top: 17px; right: 20px; z-index: 3;
+      position: absolute; top: 28px; right: 82px; z-index: 3;
       color: rgba(242,241,235,.58); font-size: 10px; letter-spacing: .08em;
       text-transform: uppercase; pointer-events: none;
     }
@@ -155,12 +150,10 @@
       .nav-cta { padding: 10px 15px; font-size: 12px; }
       .hero { padding: 84px 0 68px; }
       .hero-copy { font-size: 14px; }
-      .hero-visual { margin-top: 50px; aspect-ratio: 4 / 3; }
-      .node { width: 132px; padding: 10px; }
-      .node strong { font-size: 10px; }
-      .node-a { left: 4%; top: 15%; }
-      .node-b { left: 4%; top: 62%; }
-      .node-c { left: calc(100% - 146px); top: 38%; }
+      .hero-visual { margin-top: 50px; aspect-ratio: 1 / 1; }
+      .node-a { width: 58%; left: 2%; top: 17%; }
+      .node-b { width: 58%; left: 2%; top: 60%; }
+      .node-c { width: 36%; left: 62%; top: 36%; }
       .section-head { display: block; }
       .section-intro { margin-top: 18px; }
       section { padding: 76px 0; }
@@ -205,17 +198,6 @@
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5L5 19' fill='none' stroke='%2379c6ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
       filter: drop-shadow(2px 2px 0 #151515);
     }
-    .node {
-      border-radius: 7px !important;
-      border: 1.5px solid rgba(255,255,255,.5) !important;
-      box-shadow: 4px 5px 0 rgba(0,0,0,.35);
-    }
-    .node:nth-of-type(1) { background: #f3a35f !important; color: #181818 !important; }
-    .node:nth-of-type(2) { background: #7bc5f4 !important; color: #171717 !important; }
-    .node:nth-of-type(3) { background: #c5a1ed !important; color: #171717 !important; }
-    .node small { color: rgba(255,255,255,.62) !important; }
-    .node-a small { color: rgba(0,0,0,.65) !important; }
-    .node.dragging { border-color: #fff !important; }
     .feature {
       background: transparent;
       border: 1px solid var(--line);
@@ -278,6 +260,7 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#features">Features</a>
       <a href="#pricing">Pre-order</a>
+      <a href="about.html">About</a>
       <a class="nav-cta" href="#pricing">Get VoxGraph <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
     </nav>
   </header>
@@ -305,9 +288,9 @@
           <circle id="port-c" r="5" fill="#f4f0e8"/>
         </svg>
         <div class="canvas-hint">Drag nodes to explore <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></div>
-        <div class="node node-a" tabindex="0" aria-label="Draggable vocal source 1 node"><small>Vocal source 01</small><strong>Lead vocal · Reference</strong><div class="wave" data-bars="18,9,15,21,12,7,17,22,13,8,16,20,11,7,15,19,12,8,16,21,11,7,14,18"></div></div>
-        <div class="node node-b" tabindex="0" aria-label="Draggable vocal source 2 node"><small>Vocal source 02</small><strong>Double · Aligned</strong><div class="wave" data-bars="10,15,8,19,23,12,7,16,20,11,8,17,22,13,7,15,19,10,8,16,21,12,7,14"></div></div>
-        <div class="node node-c" tabindex="0" aria-label="Draggable processing node"><small>Processing</small><strong>VoxPitch · Output</strong><div class="wave" data-bars="8,14,20,12,7,17,23,13,8,16,21,11,7,15,19,12,8,17,22,13,7,15,20,10"></div></div>
+        <div class="node node-a" tabindex="0" data-cx="0.465" data-cy="0.55" aria-label="Draggable vocal source 1 node"><img src="assets/node-vocal-1.png" width="680" height="390" alt="" draggable="false"></div>
+        <div class="node node-b" tabindex="0" data-cx="0.465" data-cy="0.55" aria-label="Draggable vocal source 2 node"><img src="assets/node-vocal-2.png" width="680" height="390" alt="" draggable="false"></div>
+        <div class="node node-c" tabindex="0" data-cx="0.5" data-cy="0.5" aria-label="Draggable VoxPitch node"><img src="assets/node-voxpitch.png" width="302" height="300" alt="" draggable="false"></div>
         <div class="visual-label">VoxGraph · Visual canvas preview</div>
       </div>
     </section>
@@ -379,18 +362,10 @@
 
   <footer class="wrap footer">
     <div><strong>VoxGraph</strong> · Alignment tool for every scenario.</div>
-    <div class="footer-right"><nav class="footer-links" aria-label="Legal"><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></nav><div>© 2026 1167LAB. All rights reserved.</div></div>
+    <div class="footer-right"><nav class="footer-links" aria-label="Footer"><a href="about.html">About</a><a href="terms.html">Terms</a><a href="refund.html">Refund</a><a href="privacy.html">Privacy</a></nav><div>© 2026 1167LAB. All rights reserved.</div></div>
   </footer>
 
   <script>
-    document.querySelectorAll('.wave').forEach(wave => {
-      const bars = (wave.dataset.bars || '').split(',');
-      bars.forEach(height => {
-        const bar = document.createElement('i');
-        bar.style.height = `${height}px`;
-        wave.appendChild(bar);
-      });
-    });
 
     // Lightweight interactive product preview: drag the nodes and keep the
     // connecting wires attached. This is a visual demo, not a real DAW canvas.
@@ -426,7 +401,7 @@
 
     // Koordinat dalam piksel layout (tidak terpengaruh rotasi kartu), supaya titik tetap bulat.
     function centerInSvg(node) {
-      return { x: node.offsetLeft + node.offsetWidth / 2, y: node.offsetTop + node.offsetHeight / 2 };
+      return { x: node.offsetLeft + node.offsetWidth * node.dataset.cx, y: node.offsetTop + node.offsetHeight * node.dataset.cy };
     }
 
     function updateWires() {
