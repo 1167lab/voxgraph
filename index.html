@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10110f">
   <title>VoxGraph | Alignment tool for every scenario</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="VoxGraph is a vocal alignment tool (VST3, AU, ARA 2 for macOS and Windows) with time-stretching, per-source pitch correction and a visual node canvas.">
   <style>
     :root {
@@ -39,6 +41,8 @@
     }
     .brand { font-size: 20px; font-weight: 700; letter-spacing: -.045em; }
     .brand-mark { color: inherit; }
+    .brand { display: inline-flex; align-items: center; }
+    .brand-logo { width: 28px; height: 28px; margin-right: 8px; }
     .nav-links { display: flex; align-items: center; gap: 32px; color: var(--muted); font-size: 14px; }
     .nav-links a:hover { color: var(--text); }
     .nav-cta, .button {
@@ -47,13 +51,8 @@
       border-radius: 999px; padding: 13px 20px; font-size: 14px;
       transition: transform .2s ease, background .2s ease;
     }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: #e5ed85; }
-    .hero { padding: 112px 0 96px; text-align: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: var(--muted);
-      font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600;
-    }
-    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .nav-cta:hover, .button:hover { background: #e5ed85; }
+    .hero { padding: 56px 0 96px; text-align: center; }
     h1 {
       max-width: 900px; margin: 26px auto 22px; font-size: clamp(44px, 7vw, 78px);
       line-height: 1.04; letter-spacing: -.035em; font-weight: 700;
@@ -148,7 +147,7 @@
       .nav-links { gap: 15px; }
       .nav-links a:not(.nav-cta) { display: none; }
       .nav-cta { padding: 10px 15px; font-size: 12px; }
-      .hero { padding: 84px 0 68px; }
+      .hero { padding: 40px 0 68px; }
       .hero-copy { font-size: 14px; }
       .hero-visual { margin-top: 50px; aspect-ratio: 1 / 1; }
       .node-a { width: 58%; left: 2%; top: 17%; }
@@ -172,7 +171,6 @@
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16'%3E%3Cpath d='M4 10 C42 1 68 15 112 7 S190 3 236 8' fill='none' stroke='%23ff8b45' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
       transform: rotate(-1.8deg);
     }
-    .eyebrow { color: #ff9b5e !important; }
     .hero-visual {
       background:
         radial-gradient(circle at 18% 24%, rgba(255,139,69,.16), transparent 18%),
@@ -229,7 +227,6 @@
       transform: rotate(-2deg);
     }
     a, button { transition: transform .18s ease, opacity .18s ease, background .18s ease; }
-    .button:hover { transform: translateY(-2px) rotate(-1deg); }
     footer { color: #a8a39b; }
     .platforms { margin: 14px 0 0; color: #ffad70; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
     .price-local { margin: 14px 0 0; font-size: 14px; }
@@ -255,7 +252,7 @@
 </head>
 <body>
   <header class="wrap nav">
-    <a class="brand" href="#" aria-label="VoxGraph home">Vox<span class="brand-mark">Graph</span></a>
+    <a class="brand" href="#" aria-label="VoxGraph home"><img class="brand-logo" src="assets/logo.png" width="28" height="28" alt="">Vox<span class="brand-mark">Graph</span></a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#features">Features</a>
       <a href="#pricing">Pre-order</a>
@@ -266,7 +263,6 @@
 
   <main>
     <section class="hero wrap">
-      <div class="eyebrow">Vocal alignment · Time-stretching · VoxPitch</div>
       <h1>Alignment tool for <span>every scenario.</span></h1>
       <p class="hero-copy">Align multiple vocal takes, shape timing, and apply pitch correction to each vocal source, all inside a visual canvas built for complex vocal arrangements.</p>
       <p class="platforms">VST3 · AU · ARA 2 &nbsp;·&nbsp; macOS and Windows</p>
