@@ -214,6 +214,9 @@
       transform: rotate(-.6deg);
     }
     .price-card .button { background: #171717 !important; color: #fff !important; }
+    .price-buttons { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 28px; }
+    .price-card .price-buttons .button { margin-top: 0; text-align: center; border: 1.5px solid #171717; }
+    .price-card .price-buttons .button-alt { background: transparent !important; color: #171717 !important; }
     .scribble-note {
       display: inline-block; margin: 22px 0 0; padding: 7px 12px;
       border: 2px solid currentColor; border-radius: 48% 52% 45% 55%;
@@ -346,10 +349,12 @@
             <div class="price-label">VoxGraph · Pre-order</div>
             <div class="price"><strong>$69</strong><del>$99</del></div>
             <div class="saving">30% OFF · PRE-ORDER PRICE</div>
-            <p class="price-local">Buyers in Indonesia: <strong>Rp699.000</strong> <del>Rp999.000</del></p>
-            <!-- Add the real payment / checkout URL when available. -->
-            <span class="button is-disabled" role="button" aria-disabled="true">Pre-orders open 1 January 2027</span>
-            <p class="price-note">Pre-orders run from 1 to 28 January 2027. Regular price $99 (Rp999.000) from 29 January 2027.</p>
+            <p class="price-local">Buyers in Indonesia: <strong>Rp899.000</strong> <del>Rp1.299.000</del></p>
+            <div class="price-buttons">
+              <a class="button" href="https://zakkiyul-fikri.moonbase.sh/buy/voxgraph">Pre-order $69 / €69</a>
+              <a class="button button-alt" href="mailto:1167lab@gmail.com?subject=Pre-order%20VoxGraph%20Indonesia">Pembeli Indonesia: Rp899.000 via transfer</a>
+            </div>
+            <p class="price-note">Pre-orders run from 1 to 28 January 2027. Regular price $99 (Rp1.299.000) from 29 January 2027.</p>
           </div>
           <div class="delivery">
             <h3>Planned delivery</h3>
